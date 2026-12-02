@@ -128,7 +128,7 @@ make reproduce     # re-download both datasets and rebuild docs/data/prices.json
 - The reclaim rate is one number you choose, constant over the job. Real reclaim rates vary by instance type, region and hour, and cluster in time.
 - One region and one instance family per GPU (us-east-1; p5/p4d/p3). Spot markets differ by region.
 - Reserved prices are per-GPU-hour listing medians, charged per whole GPU for whole terms; real reservations come in node-sized blocks on some clouds and single GPUs on others.
-- The price dynamics are May to November 2024 (the archive's coverage); the level is November 2026's. A regime change in spot markets is not in either.
+- The price dynamics are May to November 2024 (the archive's coverage); the level is December 2026's. A regime change in spot markets is not in either.
 - V100 reserved listings are thin (a handful of providers), so its reserved prefills are noisy; they are shown as the data states them.
 
 ## References

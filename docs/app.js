@@ -319,7 +319,9 @@
     var NS = "http://www.w3.org/2000/svg";
     function el(name, attrs, parent) { var e = document.createElementNS(NS, name); Object.keys(attrs || {}).forEach(function (k2) { e.setAttribute(k2, attrs[k2]); }); if (parent) parent.appendChild(e); return e; }
     var narrow = W < 480, labelW = narrow ? 92 : 132, right = 58, plotW = W - labelW - right;
-    var top = 24, rowH = 36, H = top + out.strategies.length * rowH + 6;
+    /* With a budget line, the "budget" label gets its own row under the
+     * tick labels; on the tick row it collided with the nearest tick. */
+    var top = last.v.budget !== null ? 40 : 24, rowH = 36, H = top + out.strategies.length * rowH + 6;
     var xMax = 0;
     out.strategies.forEach(function (s) { xMax = Math.max(xMax, s.es95); });
     if (last.v.budget !== null) xMax = Math.max(xMax, last.v.budget);

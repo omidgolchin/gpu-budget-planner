@@ -139,7 +139,7 @@ def main():
         print(slug, summary[slug])
 
     out = {
-        "generated": "2026-11-14",
+        "generated": "2026-12-02",
         "note": ("Spot: AWS Spot Price History (Pauley, Zenodo 10.5281/zenodo.14254112), "
                  "us-east-1 daily medians, May-Nov 2024, rescaled by one constant per GPU so the "
                  "last-30-day median matches GetDeploying's current spot median. On-demand and "
