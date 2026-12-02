@@ -141,3 +141,23 @@ Revisions after review
   KPIs and checks stay on the page for the reader to move to. The title
   is written only when its text changes, so an unchanged verdict is not
   read out again.
+
+## 2026-12-02: price data re-pull, chart label
+
+- Price data re-pulled (`make reproduce`): GetDeploying week of
+  2026-11-30 replaces the week of 2026-11-09. On-demand prefills:
+  H100 $3.93 → $3.95, A100 $1.91 → $1.99, V100 $0.99 → $1.86. Spot
+  medians (the anchor targets): H100 $2.48 → $2.78, A100 $1.20 →
+  $1.33, V100 $0.96 → $0.40, so the anchor constants are now H100
+  ×0.4785, A100 ×0.6059, V100 ×0.5360. The AWS archive is unchanged,
+  and the coverage backtest is unchanged to the digit (H100 56/61,
+  A100 44/61, V100 29/61), as it must be: the anchor is one constant
+  per GPU and log returns do not move. The V100 reserved anomaly is
+  gone in the new data: the 12-month reserved median ($1.69) now sits
+  below the on-demand median ($1.86) because the on-demand median
+  moved, not because the reserved figure changed. GetDeploying's one
+  >5% revision to a past week is recorded in DATA_SOURCES.md.
+- The plan chart's "budget" label now sits on its own row under the
+  tick labels when a budget is set. On the tick row it collided with
+  the nearest tick label whenever the budget fell close to a round
+  number (at a $10,000 budget it overwrote the "$10k" tick).
