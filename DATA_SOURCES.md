@@ -29,19 +29,19 @@ only file the page reads. Raw downloads are kept in `data/raw/`.
   price history, https://getdeploying.com/gpus, CC BY 4.0
 - **Citation:** GetDeploying (2026). *GPU rental price history*
   [dataset]. https://getdeploying.com/dataset/gpu-prices. Accessed
-  December 2, 2026.
+  December 30, 2026.
 - **License:** CC BY 4.0.
 - **What was taken:** the per-model weekly files `nvidia-h100.csv`
   (539 data rows), `nvidia-a100.csv` (508) and `nvidia-v100.csv`
-  (361): weekly median listing prices by billing type over the
-  trailing 52 weeks (2025-12-01 to 2026-11-30), in
+  (365): weekly median listing prices by billing type over the
+  trailing 52 weeks (2025-12-29 to 2026-12-28), in
   `data/raw/getdeploying/`.
-- **How it is used:** from the latest week (2026-11-30): the
+- **How it is used:** from the latest week (2026-12-28): the
   on-demand prefill is the provider-median price (H100 $3.95, A100
-  $1.99, V100 $1.86 per GPU-hour); reserved prefills are the median
-  listing prices by reservation term (for 12 months: H100 $3.31, A100
-  $1.65, V100 $1.69); the spot medians (provider-median: H100 $2.78,
-  A100 $1.33, V100 $0.40) set the level anchor below. All prefills are
+  $2.00, V100 $0.97 per GPU-hour); reserved prefills are the median
+  listing prices by reservation term (for 12 months: H100 $3.10, A100
+  $1.83, V100 $1.69); the spot medians (provider-median: H100 $2.27,
+  A100 $1.27, V100 $0.40) set the level anchor below. All prefills are
   editable on the page.
 - **Revisions:** GetDeploying revises past weeks. In the December 2,
   2026 re-pull, one figure for the week of 2026-11-09 (the week the
@@ -49,14 +49,21 @@ only file the page reads. Raw downloads are kept in `data/raw/`.
   spot all-listings median, $1.29 to $1.21 (−6.5%). The tool does not
   read that field — its spot level uses the provider median, which
   moved 0.5% that week — and every field the tool does read for that
-  week moved by at most 2.3%.
+  week moved by at most 2.3%. In the December 30, 2026 re-pull, three
+  figures the tool does read for the week of 2026-11-30 (the week the
+  previous build used) had been revised by more than 5%, all V100: the
+  on-demand provider median, $1.86 to $1.47 (−21%), and the reserved
+  median listing prices for 1 month, $0.50 to $0.28 (−45%), and
+  3 months, $0.32 to $0.25 (−23%). The V100 figures rest on few
+  providers, so they move more; the page prefills them like the others
+  and every price is editable.
 
 ## Level anchoring (one transformation, applied openly)
 
 The AWS archive's levels are from 2024 and the prefills are from
 December 2026, so each daily series is multiplied by a single
 constant chosen so its last-30-day median equals GetDeploying's
-current spot median for that GPU (H100 ×0.4785, A100 ×0.6059, V100
+current spot median for that GPU (H100 ×0.3911, A100 ×0.5763, V100
 ×0.5360). Multiplication by a constant does not change log returns,
 so the simulations, the interruption behavior and the coverage
 backtest all measure the archive's dynamics; only the level is

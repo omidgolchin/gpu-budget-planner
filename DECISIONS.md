@@ -161,3 +161,25 @@ Revisions after review
   tick labels when a budget is set. On the tick row it collided with
   the nearest tick label whenever the budget fell close to a round
   number (at a $10,000 budget it overwrote the "$10k" tick).
+
+## 2026-12-30: price data re-pull, visible price age
+
+- Price data re-pulled: GetDeploying week of 2026-12-28 replaces the
+  week of 2026-11-30. On-demand prefills: H100 $3.95 (unchanged),
+  A100 $1.99 → $2.00, V100 $1.86 → $0.97. Spot medians (the anchor
+  targets): H100 $2.78 → $2.27, A100 $1.33 → $1.27, V100 $0.40
+  (unchanged), so the anchor constants are now H100 ×0.3911, A100
+  ×0.5763, V100 ×0.5360. Reserved prefills stay median listing prices
+  by term (12 months: H100 $3.10, A100 $1.83, V100 $1.69); the lowest
+  listing is never used. The AWS archive is unchanged, and the
+  coverage backtest is unchanged to the digit (H100 56/61, A100
+  44/61, V100 29/61), as it must be: the anchor is one constant per
+  GPU and log returns do not move. The V100 12-month reserved median
+  ($1.69) again sits above its on-demand median ($0.97) because the
+  on-demand median moved; both rest on few providers and both are
+  editable on the page. GetDeploying's revisions to the previous
+  week are recorded in DATA_SOURCES.md.
+- The on-demand hint now states the age of the shipped price week in
+  days, computed when the page loads. Past 14 days it says so plainly
+  and tells the visitor to type a current quote over the prefill, so
+  a stale median can no longer sit on the page looking current.

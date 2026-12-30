@@ -80,7 +80,12 @@
   if (DATA) {
     fillPrices(false);
     updateGpuHint();
-    $("odHint").textContent = "Prefilled from GetDeploying's weekly medians (week of " + fmtDate(DATA.gdWeek) + "). Edit if your quote differs.";
+    var priceAgeDays = Math.max(0, Math.floor((Date.now() - Date.parse(DATA.gdWeek + "T00:00:00Z")) / 86400000));
+    var ageText = priceAgeDays === 0 ? "today" : priceAgeDays === 1 ? "1 day ago" : priceAgeDays + " days ago";
+    $("odHint").textContent = "Prefilled from GetDeploying's weekly medians (week of " + fmtDate(DATA.gdWeek) + ", " + ageText + ")." +
+      (priceAgeDays > 14
+        ? " These prices are " + priceAgeDays + " days old and the market moves weekly; if you have a current quote, type it over the prefill."
+        : " Edit if your quote differs.");
     $("resHint").textContent = "Prefilled: median listing for the term above, same week. Changing the GPU or term refills both prices.";
     $("gdWeek").textContent = fmtDate(DATA.gdWeek);
   }

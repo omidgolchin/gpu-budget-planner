@@ -5,19 +5,19 @@
     "to": "2024-11-30",
     "raw_median_per_gpu": 6.1138,
     "raw_last30_median": 5.8099,
-    "gd_spot_median": 2.78,
-    "scale": 0.4785,
-    "anchored_median": 2.9254,
-    "anchored_last": 3.1776,
+    "gd_spot_median": 2.2725,
+    "scale": 0.3911,
+    "anchored_median": 2.3914,
+    "anchored_last": 2.5975,
     "mean_abs_daily_move": 0.0132,
     "on_demand_prefill": 3.95,
     "reserved_by_term": {
-      "1": 3.36,
-      "3": 3.326,
-      "6": 3.165,
-      "12": 3.3088,
+      "1": 3.643,
+      "3": 3.3319,
+      "6": 3.09,
+      "12": 3.1021,
       "24": 2.83,
-      "36": 3.4056
+      "36": 2.919
     },
     "coverage": {
       "covered": 56,
@@ -28,7 +28,7 @@
         "2024-11"
       ]
     },
-    "gd_week": "2026-11-30"
+    "gd_week": "2026-12-28"
   },
   "a100": {
     "days": 214,
@@ -36,17 +36,17 @@
     "to": "2024-11-30",
     "raw_median_per_gpu": 1.8145,
     "raw_last30_median": 2.1949,
-    "gd_spot_median": 1.33,
-    "scale": 0.6059,
-    "anchored_median": 1.0995,
-    "anchored_last": 0.8092,
+    "gd_spot_median": 1.265,
+    "scale": 0.5763,
+    "anchored_median": 1.0458,
+    "anchored_last": 0.7697,
     "mean_abs_daily_move": 0.0265,
-    "on_demand_prefill": 1.99,
+    "on_demand_prefill": 1.995,
     "reserved_by_term": {
-      "1": 1.8241,
-      "3": 1.3,
-      "6": 1.39,
-      "12": 1.6544,
+      "1": 1.765,
+      "3": 1.1983,
+      "6": 1.5693,
+      "12": 1.8252,
       "24": 1.1,
       "36": 1.3826
     },
@@ -59,7 +59,7 @@
         "2024-11"
       ]
     },
-    "gd_week": "2026-11-30"
+    "gd_week": "2026-12-28"
   },
   "v100": {
     "days": 214,
@@ -72,11 +72,11 @@
     "anchored_median": 0.785,
     "anchored_last": 0.4394,
     "mean_abs_daily_move": 0.0139,
-    "on_demand_prefill": 1.855,
+    "on_demand_prefill": 0.9678,
     "reserved_by_term": {
-      "1": 0.5025,
-      "3": 0.3208,
-      "6": 0.4475,
+      "1": 0.261,
+      "3": 0.2465,
+      "6": 0.4425,
       "12": 1.6861,
       "24": 0.2676,
       "36": 1.4178
@@ -90,6 +90,6 @@
         "2024-11"
       ]
     },
-    "gd_week": "2026-11-30"
+    "gd_week": "2026-12-28"
   }
 }
